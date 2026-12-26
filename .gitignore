@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db
+hf-cache/
+*.safetensors
+*.bin
+# raw per-candidate exports are hundreds of MB and are not published
+*_all_candidate_scores.csv
+*_ablation_selected_candidates.csv
+*_ablation_semantic_validation.csv
+*_budget_candidates.csv

@@ -1,0 +1,80 @@
+{
+  "protocol": {
+    "sample": "stratified, 5 prompts per WaterBench category",
+    "seed": 20261225,
+    "texts_per_prompt": "KGW, EXP, Unigram watermarked outputs",
+    "tokenizers": {
+      "Qwen": "Qwen/Qwen2.5-1.5B-Instruct",
+      "Llama": "meta-llama/Llama-3.2-3B-Instruct (unsloth mirror cache)"
+    },
+    "add_special_tokens": false
+  },
+  "qwen": {
+    "model": "Qwen2.5-1.5B",
+    "n_prompts": 45,
+    "n_categories": 9,
+    "n_texts": 135,
+    "mean_tokens_en": 209.22962962962964,
+    "mean_tokens_bn": 471.6074074074074,
+    "mean_tokens_rom": 305.6,
+    "median_tokens_en": 250.0,
+    "median_tokens_bn": 496.0,
+    "median_tokens_rom": 322.0,
+    "mean_ratio_bn_en": 2.553174617775794,
+    "sd_ratio_bn_en": 1.2470139081647267,
+    "median_ratio_bn_en": 2.32,
+    "mean_ratio_rom_en": 1.6543622975593293,
+    "sd_ratio_rom_en": 0.790318755009561,
+    "median_ratio_rom_en": 1.5337078651685394,
+    "mean_ratio_rom_bn": 0.654353120258391,
+    "pct_texts_ratio_rom_gt_1": 78.51851851851852,
+    "mean_chars_en": 1042.8666666666666,
+    "mean_chars_bn": 459.31111111111113,
+    "mean_chars_rom": 526.9111111111112
+  },
+  "llama": {
+    "model": "Llama-3.2-3B",
+    "n_prompts": 45,
+    "n_categories": 9,
+    "n_texts": 135,
+    "mean_tokens_en": 178.68148148148148,
+    "mean_tokens_bn": 966.5037037037036,
+    "mean_tokens_rom": 613.5555555555555,
+    "median_tokens_en": 250.0,
+    "median_tokens_bn": 886.0,
+    "median_tokens_rom": 563.0,
+    "mean_ratio_bn_en": 5.481987972350554,
+    "sd_ratio_bn_en": 2.662983900796904,
+    "median_ratio_bn_en": 5.1652892561983474,
+    "mean_ratio_rom_en": 3.4216079008147333,
+    "sd_ratio_rom_en": 1.5412944440588598,
+    "median_ratio_rom_en": 3.264,
+    "mean_ratio_rom_bn": 0.6308595043619898,
+    "pct_texts_ratio_rom_gt_1": 100.0,
+    "mean_chars_en": 860.2222222222222,
+    "mean_chars_bn": 912.8888888888889,
+    "mean_chars_rom": 1033.9185185185186
+  },
+  "m4_firstorder_check": {
+    "qwen": {
+      "n": 135,
+      "mean_abs_z_rom": 2.339835912833316,
+      "mean_abs_z_m4": 3.0700023260555334,
+      "mean_z_rom": -0.8722320610071939,
+      "mean_z_m4": -1.0873294473093247,
+      "pct_z_ge_4_rom": 0.7407407407407408,
+      "pct_z_ge_4_m4": 0.7407407407407408
+    },
+    "llama": null
+  },
+  "qwen_full_corpus_crosscheck_from_phase5_token_count": {
+    "n_pairs": 2700,
+    "mean_tokens_en": 205.71148148148148,
+    "mean_tokens_bn": 452.57037037037037,
+    "mean_tokens_rom": 294.28407407407406,
+    "mean_ratio_bn_en": 2.5215412918496516,
+    "mean_ratio_rom_en": 1.6287172430094823,
+    "median_ratio_bn_en": 2.3796569741026805,
+    "median_ratio_rom_en": 1.5511004016064258
+  }
+}

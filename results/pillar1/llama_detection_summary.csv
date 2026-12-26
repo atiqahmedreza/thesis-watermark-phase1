@@ -1,0 +1,10 @@
+source_label,method,TPR_percent,FPR_percent,mean_z_score,positive_samples,negative_samples
+Original,KGW,44.7576,0.2255,3.6527,887,887
+Original,EXP,82.9763,0.1127,15.9398,887,887
+Original,Unigram,16.1218,0.0,2.0794,887,887
+English -> Bengali,KGW,6.8771,5.9752,-0.5513,887,887
+English -> Bengali,EXP,6.4262,4.7351,0.0315,887,887
+English -> Bengali,Unigram,2.4803,1.5784,-2.366,887,887
+Bengali -> Banglish,KGW,8.5682,7.3281,1.0194,887,887
+Bengali -> Banglish,EXP,14.5434,12.4014,2.3414,887,887
+Bengali -> Banglish,Unigram,0.9019,1.1274,-6.5902,887,887

@@ -1,0 +1,88 @@
+# Paper 2 (extended) - single source of truth for experiment parameters.
+# Values below are copied from the scripts that produced the published numbers
+# (phase_2_freeze_detector_protocol.py, phase_3/4d/5/6, llama_corrected_evaluation.py).
+# Do NOT change them for the baseline reproduction; add new entries for new experiments.
+
+paths:
+  # Relative to the extended_evaluation folder (the folder containing this config dir).
+  results_dir: results
+  input_dir: input
+  dictionary: input/shared_safe_bilingual_dictionary.csv
+  phase0_out: results/phase0
+
+watermarks: [KGW, EXP, Unigram]
+
+detector:
+  hash_key: 15485863
+  gamma: 0.25
+  delta_generation: 2.0
+  z_threshold: 4.0
+  # Seeds only control candidate ordering/sampling; they never change hash_key.
+  seeds: [42, 100, 2026]
+
+models:
+  Qwen:
+    model_id: Qwen/Qwen2.5-1.5B-Instruct
+    vocab_size: 151936          # must equal model.config.vocab_size used at generation
+    input_file: input/qwen/qwen_watermarked_long.csv
+    per_text_file: results/qwen_ablation_semantic_validation.csv
+    rows_per_method: 900
+    generation:                 # settings the published model was generated with
+      vocab_size_source: config
+      max_prompt_tokens: 512
+      add_special_tokens: true
+      max_new_tokens: 250
+      temperature: 0.7
+      top_p: 0.9
+      quantization: 4bit-fp16-compute
+  Llama:
+    model_id: meta-llama/Llama-3.2-3B-Instruct
+    input_file: input/llama/llama_analysis_eligible.csv
+    per_text_file: results/llama_ablation_semantic_validation.csv
+    rows_per_method: 887
+    generation:                 # settings the published model was generated with
+      vocab_size_source: tokenizer_len
+      max_prompt_tokens: 512
+      add_special_tokens: true
+      max_new_tokens: 250
+      temperature: 0.7
+      top_p: 0.9
+      quantization: 4bit-fp16-compute
+  Phi:                          # Phase 1 third model (chosen by user; different tokenizer family)
+    model_id: microsoft/Phi-3.5-mini-instruct
+    vocab_size: 32064           # model.config.vocab_size; generator aborts if runtime differs
+    input_file: input/phi/phi_watermarked_long.csv
+    per_text_file: results/phi_ablation_semantic_validation.csv
+    rows_per_method: null       # set after generation (depends on dropped prompts)
+    generation:                 # settings the published model was generated with
+      vocab_size_source: config
+      max_prompt_tokens: 512
+      add_special_tokens: true
+      max_new_tokens: 250
+      temperature: 0.7
+      top_p: 0.9
+      quantization: 4bit-fp16-compute
+
+attack:
+  budgets: [1, 2, 3, 4, 5]
+  max_combinations_per_budget: 3   # phase_3
+  max_matched_terms: 12            # phase_3
+  variants:                        # variant -> edit cost per replaced word
+    Banglish: 0.5
+    Bengali: 1.0
+  selection_modes: [DetectorOnly, FragmentationOnly, Combined, FullProposed]
+  selection_weights:
+    full_proposed: {z_reduction: 0.70, fragmentation_gain: 0.20, edit_cost_penalty: 0.10}
+    combined: {z_reduction: 0.50, fragmentation_gain: 0.50}
+
+similarity:
+  model_id: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  threshold: 0.85
+  metric: cosine on L2-normalised embeddings
+
+success_rule: "original_z >= z_threshold AND total_edits > 0 AND final_z < z_threshold AND semantic_similarity >= threshold"
+
+# Published numbers that Phase 0 must reproduce (FullProposed, ASR = valid ASR among originally detected).
+baselines:
+  - {model: Qwen,  method: EXP,     budget: 1, covered: 839, detected: 837, valid_attacks: 2, asr_detected_pct: 0.2389}
+  - {model: Llama, method: Unigram, budget: 5, covered: 82,  detected: 19,  valid_attacks: 6, asr_detected_pct: 31.5789}

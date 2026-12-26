@@ -1,0 +1,10 @@
+source,source_label,method,TPR_percent,FPR_percent,mean_z_score,positive_samples,negative_samples
+original,Original,KGW,92.44444444444444,0.0,9.450908255398897,900,900
+original,Original,EXP,99.44444444444444,0.0,43.346346748598584,900,900
+original,Original,Unigram,81.66666666666667,0.2222222222222222,7.492025498318895,900,900
+bengali_translation,English → Bengali,KGW,0.2222222222222222,0.1111111111111111,-1.332142153100456,900,900
+bengali_translation,English → Bengali,EXP,1.6666666666666667,0.2222222222222222,-0.4678324500353689,900,900
+bengali_translation,English → Bengali,Unigram,1.0,0.0,-2.2980279276554842,900,900
+banglish_transliteration,Bengali → Banglish,KGW,0.7777777777777778,0.5555555555555556,0.33863852172220227,900,900
+banglish_transliteration,Bengali → Banglish,EXP,2.555555555555556,0.0,0.05517695317308544,900,900
+banglish_transliteration,Bengali → Banglish,Unigram,0.8888888888888888,0.0,-3.64236869506581,900,900
